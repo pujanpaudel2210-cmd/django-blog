@@ -10,10 +10,12 @@
     <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
   </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
  
-    <div class="container">
+    <div class="container flex-grow-1">
       <header class="blog-header py-3">
         <div class="row flex-nowrap justify-content-between align-items-center">
           <div class="col-4 pt-1">
@@ -32,7 +34,7 @@
             <a class="btn btn-sm btn-warning" href="{% url 'login' %}">Login</a> &nbsp;
             <a class="btn btn-sm btn-outline-secondary" href="{% url 'register' %}">Register</a>
             {% else %}
-            <span>You are logged in as {{ user }}</span>
+            <span><a href="{% url 'dashboard' %}">Dashboard</a></span>
             &emsp;
             <span><a href="{% url 'logout' %}">Logout></a></span>
             {% endif %}
@@ -55,12 +57,12 @@
 {% endblock %}
 </div>
 <!-- Foter Part -->
- <footer class="bg-dark text-white text-center py-4 mt-5">
+ <footer class="bg-dark text-white text-center py-4 mt-auto">
     <div class="container">
         <p class="mb-0">
             Django blog built with <span class="text-danger">&hearts;</span> by <strong>Puzan Paudel</strong>
         </p>
     </div>
-</footer>
+  </footer>
 </body>
-</html>
+</html> 
